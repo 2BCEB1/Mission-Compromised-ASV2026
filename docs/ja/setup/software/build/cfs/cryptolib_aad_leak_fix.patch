@@ -1,0 +1,26 @@
+--- /tmp/crypto_tc.c.bak	2026-07-26 14:28:00.087586860 +0900
++++ src/core/crypto_tc.c	2026-07-26 14:28:00.107951452 +0900
+@@ -2117,6 +2117,7 @@
+     if (status != CRYPTO_LIB_SUCCESS)
+     {
+         mc_if->mc_log(status);
++        Crypto_TC_Safe_Free_Ptr(aad); /* FIX: aad leak on early return (unauthenticated DoS) */
+         return status;
+     }
+ 
+@@ -2133,6 +2134,7 @@
+     {
+         status = CRYPTO_LIB_ERR_INVALID_HEADER;
+         mc_if->mc_log(status);
++        Crypto_TC_Safe_Free_Ptr(aad); /* FIX: aad leak on early return (unauthenticated DoS) */
+         return status;
+     }
+ 
+@@ -2144,6 +2146,7 @@
+     if (status != CRYPTO_LIB_SUCCESS)
+     {
+         mc_if->mc_log(status);
++        Crypto_TC_Safe_Free_Ptr(aad); /* FIX: aad leak on early return (unauthenticated DoS) */
+         return status;
+     }
+     status = Crypto_TC_Do_Decrypt(sa_service_type, ecs_is_aead_algorithm, ekp, sa_ptr, aad, tc_sdls_processed_frame,

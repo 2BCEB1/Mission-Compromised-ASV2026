@@ -1,0 +1,56 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c88d503..5e718c6 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,6 +3,7 @@ project(CFS_CI_LAB C)
+ set(APP_SRC_FILES
+     fsw/src/ci_lab_app.c
+     fsw/src/ci_lab_cmds.c
++    fsw/src/ci_lab_sdls.c
+ )
+ 
+ if (CFE_EDS_ENABLED)
+@@ -22,3 +23,6 @@ endif()
+ add_cfe_app(ci_lab ${APP_SRC_FILES})
+ 
+ target_include_directories(ci_lab PUBLIC fsw/inc)
++# SDLS(方式A): CryptoLib(NASA) をリンク。/usr/local に install 済み前提(Dockerfile.cfs-sdls)。
++target_include_directories(ci_lab PUBLIC /usr/local/include)
++target_link_libraries(ci_lab cryptolib gcrypt)
+diff --git a/fsw/src/ci_lab_app.c b/fsw/src/ci_lab_app.c
+index b25e58d..0a1aa31 100644
+--- a/fsw/src/ci_lab_app.c
++++ b/fsw/src/ci_lab_app.c
+@@ -30,6 +30,7 @@
+ #include "ci_lab_msgids.h"
+ #include "ci_lab_version.h"
+ #include "ci_lab_decode.h"
++#include "ci_lab_sdls.h"
+ 
+ /*
+ ** CI Global Data
+@@ -186,6 +187,8 @@ void CI_LAB_TaskInit(void)
+ 
+     CI_LAB_ResetCounters_Internal();
+ 
++    CI_LAB_SdlsInit(); /* SDLS(方式A): CryptoLib 初期化 + SA 構成 */
++
+     /*
+     ** Install the delete handler
+     */
+@@ -255,6 +258,15 @@ void CI_LAB_ReadUpLink(void)
+                                      CI_LAB_PLATFORM_UPLINK_RECEIVE_TIMEOUT);
+         if (OsStatus > 0)
+         {
++            /* SDLS(方式A): secured TC フレームを in-place 復号。拒否(MAC失敗等)なら破棄。 */
++            int sdls_len = (int)OsStatus;
++            if (!CI_LAB_SdlsProcess(CI_LAB_Global.NetBufPtr, &sdls_len))
++            {
++                CI_LAB_Global.HkTlm.Payload.IngestErrors++;
++                continue;
++            }
++            OsStatus = sdls_len;
++
+             CFE_ES_PerfLogEntry(CI_LAB_SOCKET_RCV_PERF_ID);
+             CfeStatus = CI_LAB_DecodeInputMessage(CI_LAB_Global.NetBufPtr, OsStatus, &SBBufPtr);
+             if (CfeStatus != CFE_SUCCESS)

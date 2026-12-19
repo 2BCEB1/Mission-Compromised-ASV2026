@@ -1,0 +1,27 @@
+dataLinks:
+  # ==== 平文モード（CI_SDLS=0）====================================================
+  # SDLS 版との差は**このリンク定義だけ**。MDB・シード・発見層・処理系は同一。
+  #
+  #   cFS   : cfs-sdls:p9 を -e CI_SDLS=0 で起動
+  #           → to_lab_sdls.c:144 が TO_LAB_SDLS_CLEAR を返し、
+  #             **素の CCSDS パケットをそのまま :2234 へ送る**（669B フレーム化しない）
+  #   SDR   : TC_SCRAMBLE / SDLS_MODE を付けない
+  #   Yamcs : フレームリンク(UdpTmFrameLink/UdpTcFrameLink) ではなく
+  #           **パケットリンク(UdpTmDataLink/UdpTcDataLink)** で受ける
+  #
+  # 🔴 暗号設定(encryption:)は**書かない**。書くと復号しようとして全滅する。
+  - name: tm-in
+    class: org.yamcs.tctm.UdpTmDataLink
+    stream: tm_realtime
+    port: ${env.TM_LISTEN_PORT:2234}
+    packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+    packetPreprocessorArgs:
+      timestampOffset: -1
+      seqCountOffset: -1
+      byteOrder: BIG_ENDIAN
+
+  - name: tc-out
+    class: org.yamcs.tctm.UdpTcDataLink
+    stream: tc_realtime
+    host: ${env.TC_TARGET_HOST:127.0.0.1}
+    port: ${env.TC_TARGET_PORT:1234}

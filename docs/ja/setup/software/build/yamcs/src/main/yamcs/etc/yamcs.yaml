@@ -1,0 +1,25 @@
+services:
+  - class: org.yamcs.http.HttpServer
+    args:
+      port: 8090
+      address: "0.0.0.0"     # reachable from the LAN, not just inside the container
+      cors:
+        allowOrigin: "*"
+        allowCredentials: false
+
+# Persistent data directory, relative to the bundle's run directory.
+dataDir: yamcs-data
+
+# `displays` is a filesystem bucket (a bucket with a path), so .opi files baked into
+# /opt/yamcs/displays by the Dockerfile appear in the Displays list at startup.
+# cfdpDown needs no declaration -- CfdpService creates it as a RocksDB bucket.
+buckets:
+  - name: displays
+    path: /opt/yamcs/displays
+
+instances:
+  - cfs
+
+# With authentication enabled this key signs the JWTs. Leaving the default allows
+# token forgery -- always pass -e YAMCS_SECRET_KEY=<random> on a real deployment.
+secretKey: ${env.YAMCS_SECRET_KEY:changeme}

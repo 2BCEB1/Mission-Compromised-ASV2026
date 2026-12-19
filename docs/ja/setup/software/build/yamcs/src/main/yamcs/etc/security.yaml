@@ -1,0 +1,8 @@
+# Authentication must stay enabled. With `enabled: false` the guest user is granted
+# superuser, which exposes the SDLS admin API (setKey / setSeqCtr / setSpi) to
+# unauthenticated callers -- a ground-side bypass of the spacecraft's link security.
+enabled: true
+authModules:
+  - class: org.yamcs.security.YamlAuthModule
+    args:
+      hasher: org.yamcs.security.PBKDF2PasswordHasher

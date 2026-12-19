@@ -1,0 +1,47 @@
+# ProcessorCreatorService builds "realtime" at startup; the ParameterArchive and
+# replay services require the "Archive", "ParameterArchive" and "ArchiveRetrieval"
+# processor types, so all four are defined here.
+
+realtime:
+  services:
+    - class: org.yamcs.StreamTmPacketProvider
+    - class: org.yamcs.StreamTcCommandReleaser
+    - class: org.yamcs.tctm.StreamParameterProvider
+      args:
+        streams: ["pp_realtime", "sys_param"]
+    - class: org.yamcs.algorithms.AlgorithmManager
+    - class: org.yamcs.parameter.LocalParameterManager
+  config:
+    subscribeAll: true
+    persistParameters: true
+    # Check parameter alarms and run the alarm server (tracks unacknowledged alarms).
+    alarm:
+      parameterCheck: true
+      parameterServer: enabled
+    tmProcessor:
+      # Container entries past the end of the packet: true ignores them, false logs.
+      ignoreOutOfContainerEntries: false
+    # Record parameters that have an initial value when the processor starts.
+    recordInitialValues: true
+    # Record locally set values.
+    recordLocalValues: true
+
+# Stepped archive replay, used by displays.
+Archive:
+  services:
+    - class: org.yamcs.tctm.ReplayService
+    - class: org.yamcs.algorithms.AlgorithmManager
+
+# Used by ParameterArchive when it rebuilds the parameter archive.
+ParameterArchive:
+  services:
+    - class: org.yamcs.tctm.ReplayService
+    - class: org.yamcs.algorithms.AlgorithmManager
+
+# Archive retrieval over replay.
+ArchiveRetrieval:
+  services:
+    - class: org.yamcs.tctm.ReplayService
+    - class: org.yamcs.algorithms.AlgorithmManager
+  config:
+    subscribeContainerArchivePartitions: false

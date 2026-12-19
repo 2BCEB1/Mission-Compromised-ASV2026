@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display typeId="org.csstudio.opibuilder.Display" version="1.0.0">
+  <name>CAM downlink</name>
+  <width>900</width>
+  <height>520</height>
+  <visible>true</visible>
+  <auto_zoom_to_fit_all>false</auto_zoom_to_fit_all>
+  <show_grid>false</show_grid>
+  <background_color><color red="250" green="250" blue="250"/></background_color>
+  <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+  <rules></rules>
+  <scripts></scripts>
+  <macros>
+    <include_parent_macros>true</include_parent_macros>
+  </macros>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>title</name>
+    <wuid>w-title</wuid>
+    <x>20</x>
+    <y>10</y>
+    <width>860</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="40" green="80" blue="150"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>CAM downlink - image (cfdpDown/cam.jpg) + IMU</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="16" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Image" version="1.0.0">
+    <widget_type>Image</widget_type>
+    <name>cam_image</name>
+    <wuid>w-cam_image</wuid>
+    <x>20</x>
+    <y>46</y>
+    <width>520</width>
+    <height>392</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>1</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="120" green="120" blue="120"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts>
+      <path pathString="EmbeddedJs" checkConnect="false" sfe="false" seoe="false">
+        <scriptName>refresh</scriptName>
+        <scriptText><![CDATA[
+widget.setPropertyValue("image_file", "../../cfdpDown/objects/cam.jpg?t=" + new Date().getTime());
+]]></scriptText>
+        <pv trig="true">/cfs/CAM_IMG_RxCount</pv>
+      </path>
+    </scripts>
+    <image_file>../../cfdpDown/objects/cam.jpg</image_file>
+    <no_animation>false</no_animation>
+    <transparency>false</transparency>
+    <stretch_to_fit>true</stretch_to_fit>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>imu_hdr</name>
+    <wuid>w-imu_hdr</wuid>
+    <x>560</x>
+    <y>48</y>
+    <width>320</width>
+    <height>22</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="40" green="80" blue="150"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>IMU (CAM_IF)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab0</name>
+    <wuid>w-lab0</wuid>
+    <x>560</x>
+    <y>84</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Accel X (mg)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val0</name>
+    <wuid>w-val0</wuid>
+    <x>720</x>
+    <y>80</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_AccelX</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab1</name>
+    <wuid>w-lab1</wuid>
+    <x>560</x>
+    <y>118</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Accel Y (mg)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val1</name>
+    <wuid>w-val1</wuid>
+    <x>720</x>
+    <y>114</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_AccelY</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab2</name>
+    <wuid>w-lab2</wuid>
+    <x>560</x>
+    <y>152</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Accel Z (mg)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val2</name>
+    <wuid>w-val2</wuid>
+    <x>720</x>
+    <y>148</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_AccelZ</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab3</name>
+    <wuid>w-lab3</wuid>
+    <x>560</x>
+    <y>186</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Gyro X (0.1dps)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val3</name>
+    <wuid>w-val3</wuid>
+    <x>720</x>
+    <y>182</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_GyroX</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab4</name>
+    <wuid>w-lab4</wuid>
+    <x>560</x>
+    <y>220</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Gyro Y (0.1dps)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val4</name>
+    <wuid>w-val4</wuid>
+    <x>720</x>
+    <y>216</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_GyroY</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab5</name>
+    <wuid>w-lab5</wuid>
+    <x>560</x>
+    <y>254</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Gyro Z (0.1dps)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val5</name>
+    <wuid>w-val5</wuid>
+    <x>720</x>
+    <y>250</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_GyroZ</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>lab6</name>
+    <wuid>w-lab6</wuid>
+    <x>560</x>
+    <y>288</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Temp (C)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>val6</name>
+    <wuid>w-val6</wuid>
+    <x>720</x>
+    <y>284</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_Temp</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>st_hdr</name>
+    <wuid>w-st_hdr</wuid>
+    <x>560</x>
+    <y>324</y>
+    <width>320</width>
+    <height>22</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="40" green="80" blue="150"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Image status (CAM_IMG)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>slab0</name>
+    <wuid>w-slab0</wuid>
+    <x>560</x>
+    <y>360</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>RxCount</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>sval0</name>
+    <wuid>w-sval0</wuid>
+    <x>720</x>
+    <y>356</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_IMG_RxCount</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>slab1</name>
+    <wuid>w-slab1</wuid>
+    <x>560</x>
+    <y>394</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>DropCount</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>sval1</name>
+    <wuid>w-sval1</wuid>
+    <x>720</x>
+    <y>390</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_IMG_DropCount</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>slab2</name>
+    <wuid>w-slab2</wuid>
+    <x>560</x>
+    <y>428</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>LastSeq</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>sval2</name>
+    <wuid>w-sval2</wuid>
+    <x>720</x>
+    <y>424</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_IMG_LastSeq</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>slab3</name>
+    <wuid>w-slab3</wuid>
+    <x>560</x>
+    <y>462</y>
+    <width>150</width>
+    <height>20</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="30" green="30" blue="30"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>LastLen</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="12" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.TextUpdate" version="1.0.0">
+    <widget_type>Text Update</widget_type>
+    <name>sval3</name>
+    <wuid>w-sval3</wuid>
+    <x>720</x>
+    <y>458</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text></text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="13" style="0" pixels="false"/></font>
+    <pv_name>/cfs/CAM_IMG_LastLen</pv_name>
+    <format_type>0</format_type>
+    <precision>1</precision>
+    <precision_from_pv>false</precision_from_pv>
+    <show_units>false</show_units>
+    <show_lohi>false</show_lohi>
+    <horizontal_alignment>2</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>last_cap</name>
+    <wuid>w-last_cap</wuid>
+    <x>20</x>
+    <y>450</y>
+    <width>150</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>true</transparent>
+    <background_color><color red="255" green="255" blue="255"/></background_color>
+    <foreground_color><color red="40" green="80" blue="150"/></foreground_color>
+    <border_style>0</border_style>
+    <border_width>0</border_width>
+    <border_color><color red="0" green="0" blue="0"/></border_color>
+    <text>Last image (local):</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts></scripts>
+    <font><opifont.name fontName="Arial" height="14" style="1" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+  <widget typeId="org.csstudio.opibuilder.widgets.Label" version="1.0.0">
+    <widget_type>Label</widget_type>
+    <name>last_img_time</name>
+    <wuid>w-last_img_time</wuid>
+    <x>175</x>
+    <y>450</y>
+    <width>365</width>
+    <height>26</height>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <transparent>false</transparent>
+    <background_color><color red="238" green="238" blue="238"/></background_color>
+    <foreground_color><color red="0" green="0" blue="0"/></foreground_color>
+    <border_style>3</border_style>
+    <border_width>1</border_width>
+    <border_color><color red="180" green="180" blue="180"/></border_color>
+    <text>(waiting for image...)</text>
+    <tooltip></tooltip>
+    <rules></rules>
+    <scripts>
+      <path pathString="EmbeddedJs" checkConnect="false" sfe="false" seoe="false">
+        <scriptName>stamp_on_new_image</scriptName>
+        <scriptText><![CDATA[
+var rx = PVUtil.getDouble(pvs[0]);
+var prev = widget.getVar('lastRx');
+widget.setVar('lastRx', rx);
+if (prev != null && rx > prev) {
+  var d = new Date();
+  var p = function(n){ return (n < 10 ? '0' : '') + n; };
+  widget.setPropertyValue('text',
+    d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+
+    p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()));
+}
+]]></scriptText>
+        <pv trig="true">/cfs/CAM_IMG_RxCount</pv>
+      </path>
+    </scripts>
+    <font><opifont.name fontName="Arial" height="14" style="0" pixels="false"/></font>
+    <horizontal_alignment>0</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <wrap_words>false</wrap_words>
+  </widget>
+</display>

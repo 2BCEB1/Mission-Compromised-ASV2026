@@ -1,0 +1,62 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 930d44e..645de55 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -5,6 +5,7 @@ set(TO_TABLE_COMPILE_DEFS)
+ set(APP_SRC_FILES
+     fsw/src/to_lab_app.c
+     fsw/src/to_lab_cmds.c
++    fsw/src/to_lab_sdls.c
+ )
+ 
+ if (CFE_EDS_ENABLED)
+@@ -24,3 +25,6 @@ add_cfe_app(to_lab ${APP_SRC_FILES})
+ add_cfe_tables(to_lab fsw/tables/to_lab_sub.c)
+ 
+ target_include_directories(to_lab PUBLIC fsw/inc)
++# SDLS(方式A): CryptoLib をリンク（/usr/local に install 済み前提）。
++target_include_directories(to_lab PUBLIC /usr/local/include)
++target_link_libraries(to_lab cryptolib gcrypt)
+diff --git a/fsw/src/to_lab_app.c b/fsw/src/to_lab_app.c
+index bd14058..43ce8b0 100644
+--- a/fsw/src/to_lab_app.c
++++ b/fsw/src/to_lab_app.c
+@@ -32,6 +32,7 @@
+ #include "to_lab_version.h"
+ #include "to_lab_msg.h"
+ #include "to_lab_tbl.h"
++#include "to_lab_sdls.h"
+ 
+ /*
+ ** TO Global Data Section
+@@ -362,7 +363,29 @@ void TO_LAB_forward_telemetry(void)
+                 }
+                 else
+                 {
+-                    OsStatus = OS_SocketSendTo(TO_LAB_Global.TLMsockid, NetBufPtr, NetBufSize, &d_addr);
++                    /* SDLS(方式A): TMパケットを固定長TM転送フレーム化+AES-256-GCM暗号化。
++                     * ★DROP のときは平文で送らない(fail-closed, VULN-04 対策)。 */
++                    const void         *sdls_frame = NULL;
++                    size_t              sdls_len   = 0;
++                    TO_LAB_SdlsResult_t sdls_rc = TO_LAB_SdlsApply(NetBufPtr, NetBufSize, &sdls_frame, &sdls_len);
++
++                    if (sdls_rc == TO_LAB_SDLS_ENCRYPTED)
++                    {
++                        NetBufPtr  = sdls_frame;
++                        NetBufSize = sdls_len;
++                    }
++
++                    if (sdls_rc == TO_LAB_SDLS_DROP || sdls_rc == TO_LAB_SDLS_HELD)
++                    {
++                        /* DROP: 送信せず破棄（fail-closed, VULN-04）
++                         * HELD: 帯域改善②(2026-08-01) で保持バッファに積んだ。
++                         *       次の緊急パケット(ROT_HK/CFDP)に相乗りして出る。 */
++                        OsStatus = OS_SUCCESS;
++                    }
++                    else
++                    {
++                        OsStatus = OS_SocketSendTo(TO_LAB_Global.TLMsockid, NetBufPtr, NetBufSize, &d_addr);
++                    }
+                 }
+ 
+                 CFE_ES_PerfLogExit(TO_LAB_SOCKET_SEND_PERF_ID);

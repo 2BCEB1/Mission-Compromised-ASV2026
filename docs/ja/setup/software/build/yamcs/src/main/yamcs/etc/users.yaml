@@ -1,0 +1,13 @@
+# Demo operator account.
+#
+# security.yaml selects hasher: PBKDF2PasswordHasher, so this password field must
+# hold a hash. A plaintext value makes every login fail while unauthenticated
+# requests still return 401 -- so it looks like authentication is working.
+#
+# Format: <iterations>:<salt hex>:<hash hex>    (current value = "demo-operator-2026")
+#
+# Regenerate before any use outside this demo -- the hash below ships with the source:
+#   docker run --rm -it --entrypoint /opt/yamcs/bin/yamcsadmin yamcs-sdls password-hash
+operator:
+  password: "1000:0379fa7d880a0d53ed346387a09e8631590c6d1909b1f594:98f16d591c8c29ec3430b6602e92602d226c02702a501d67"
+  superuser: true

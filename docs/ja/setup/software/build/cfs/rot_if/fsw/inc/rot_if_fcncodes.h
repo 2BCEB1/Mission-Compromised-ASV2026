@@ -1,0 +1,15 @@
+/* ROT_IF command codes (CC) */
+#ifndef ROT_IF_FCNCODES_H
+#define ROT_IF_FCNCODES_H
+
+#include "rot_if_fcncode_values.h"
+
+#define ROT_IF_NOOP_CC      ROT_IF_CCVAL(NOOP)
+#define ROT_IF_SET_ANGLE_CC ROT_IF_CCVAL(SET_ANGLE)
+#define ROT_IF_SET_MODE_CC  ROT_IF_CCVAL(SET_MODE)
+#define ROT_IF_TRACK_EN_CC  ROT_IF_CCVAL(TRACK_EN)
+#define ROT_IF_TRACK_DIS_CC ROT_IF_CCVAL(TRACK_DIS)
+#define ROT_IF_SAFE_MODE_CC  ROT_IF_CCVAL(SAFE_MODE)
+#define ROT_IF_SET_LIMIT_CC ROT_IF_CCVAL(SET_LIMIT)
+
+#endif

@@ -1,0 +1,2 @@
+# build.sh が作るビルド用一時物。シードの正本は seed/
+demo_seed/

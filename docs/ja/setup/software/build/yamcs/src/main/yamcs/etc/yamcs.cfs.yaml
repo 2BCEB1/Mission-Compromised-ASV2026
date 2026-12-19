@@ -1,0 +1,128 @@
+services:
+  - class: org.yamcs.archive.XtceTmRecorder
+  - class: org.yamcs.archive.ParameterRecorder
+  - class: org.yamcs.archive.AlarmRecorder
+  - class: org.yamcs.archive.EventRecorder
+  - class: org.yamcs.archive.ReplayServer
+  - class: org.yamcs.parameter.SystemParametersService
+    args:
+      producers:
+        - fs
+        - jvm
+  - class: org.yamcs.ProcessorCreatorService
+    args:
+      name: realtime
+      type: realtime
+  - class: org.yamcs.archive.CommandHistoryRecorder
+  - class: org.yamcs.parameterarchive.ParameterArchive
+    args:
+      realtimeFiller:
+        enabled: true
+
+  # Image downlink over CFDP. Entity IDs match the cFS `cf` application:
+  #   cFS local entity id = 25 (sender) / ground entity id = 23 (receiver, Yamcs)
+  #   Downlink PDU MID = 0x08C2 (APID 194), CFDP Class 1 (unacknowledged, one way).
+  # PDUs ride inside the TM below; extra_streams.sql splits them out into cfdp_in.
+  - class: org.yamcs.cfdp.CfdpService
+    name: cfdp0
+    args:
+      inStream: cfdp_in
+      incomingBucket: cfdpDown
+      allowDownloadOverwrites: true    # same name overwrites -> the .opi always shows the newest image
+      # maxFileSize: 2000000
+      #   Added in Yamcs 5.13.0. CfdpService.getSpec() in 5.12.6 rejects unknown keys,
+      #   so leaving this enabled fails instance startup with 'Unknown argument
+      #   maxFileSize'. Restore it if the base image moves to 5.12.7 or later.
+      localEntities:
+        - name: ground
+          id: 23
+          bucket: cfdpDown
+      remoteEntities:
+        - name: cfs
+          id: 25
+
+dataLinks:
+  # Downlink: the Ground SDR forwards 669-byte secured TM frames here.
+  # Decrypted packets land on tm_realtime, so the CFDP extraction in
+  # extra_streams.sql (APID 194 = extract_short(packet,0)=2242, substring(packet,16))
+  # applies unchanged.
+  - name: tm-frame
+    class: org.yamcs.tctm.ccsds.UdpTmFrameLink
+    port: ${env.TM_LISTEN_PORT:2234}
+    frameType: TM
+    spacecraftId: 0x2AB
+    frameLength: 669          # must equal the SDR's TM_FRAME_SIZE and cFS to_lab_sdls.c
+    errorDetection: NONE
+    encryption:
+      - spi: 2                # downlink TM uses a different key from uplink TC (cFS ekid=131)
+        class: org.yamcs.security.sdls.SecurityAssociationAes256Gcm128Factory
+        args:
+          keyFile: /keys/tm.key
+          # Downlink anti-replay. Yamcs defaults verifySeqNum to false, so without this
+          # a captured genuine TM frame can be re-sent and accepted repeatedly, showing
+          # the operator stale or forged state.
+          verifySeqNum: true
+          # Window must absorb RF loss and reordering. A window of 64 locks out
+          # permanently after 64 consecutive losses; 1024 matches the cFS arsnw.
+          seqNumWindow: 1024
+    virtualChannels:
+      - vcId: 0
+        ocfPresent: false
+        service: "PACKET"
+        maxPacketLength: 2048
+        packetPreprocessorClassName: org.yamcs.tctm.GenericPacketPreprocessor
+        packetPreprocessorArgs:
+          timestampOffset: -1
+          seqCountOffset: -1
+          byteOrder: BIG_ENDIAN
+        stream: "tm_realtime"
+        encryptionSpis: [2]
+
+  # Uplink: Yamcs -> secured TC frame -> Ground SDR -> cFS ci_lab (decrypts in place).
+  - name: tc-frame
+    class: org.yamcs.tctm.ccsds.UdpTcFrameLink
+    # Keep this an environment variable. A baked-in hostname makes Yamcs exit 255 with
+    # 'Cannot resolve host ...' on any host where that name does not resolve, taking the
+    # whole instance down. The default assumes Yamcs and the Ground SDR are co-located.
+    host: ${env.TC_TARGET_HOST:127.0.0.1}
+    port: ${env.TC_TARGET_PORT:1234}
+    spacecraftId: 0x2AB
+    # Paired with the SDR's TC_MAXB: CLTU length = ceil(N/7)*8 + 8 <= TC_MAXB.
+    #   TC_MAXB=80 -> 63 / 88 -> 70 / 96 -> 77 / 256 -> 217.
+    # TC_MAXB=256 did not get through on real hardware (a stale EB90 sync marker stayed
+    # latched), so 80/63 is the default. The largest command in the demo is
+    # TO_LAB_ENABLE at 59 secured bytes, leaving 4 bytes of headroom at 63.
+    maxFrameLength: ${env.TC_MAX_FRAME:63}
+    errorDetection: NONE       # plain SDLS frames: no CLTU, FECF or COP-1
+    encryption:
+      - spi: 1
+        class: org.yamcs.security.sdls.SecurityAssociationAes256Gcm128Factory
+        args:
+          keyFile: /keys/tc.key
+    virtualChannels:
+      - vcId: 1
+        encryptionSpi: 1
+        service: "PACKET"
+        stream: "tc_realtime"
+        useCop1: false
+        commandPostprocessorClassName: org.yamcs.tctm.GenericCommandPostprocessor
+
+mdb:
+  - type: xtce
+    args:
+      file: mdb/cfs.xml
+
+streamConfig:
+  tm:
+    - name: "tm_realtime"
+      processor: "realtime"
+    - name: "tm_dump"
+  cmdHist: ["cmdhist_realtime", "cmdhist_dump"]
+  event: ["events_realtime", "events_dump"]
+  param: ["pp_realtime", "pp_dump", "sys_param", "proc_param"]
+  parameterAlarm: ["alarms_realtime"]
+  tc:
+    - name: "tc_realtime"
+      processor: "realtime"
+  # Defines the cfdp_in stream at startup.
+  sqlFile: "etc/extra_streams.sql"

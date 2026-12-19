@@ -1,0 +1,19 @@
+/* CAM_IMG Event IDs */
+#ifndef CAM_IMG_EVENTS_H
+#define CAM_IMG_EVENTS_H
+
+#define CAM_IMG_RESERVED_EID    0
+#define CAM_IMG_INIT_INF_EID    1
+#define CAM_IMG_CC_ERR_EID      2
+#define CAM_IMG_NOOP_INF_EID    3
+#define CAM_IMG_MID_ERR_EID     4
+#define CAM_IMG_CMD_LEN_ERR_EID 5
+#define CAM_IMG_PIPE_ERR_EID    6
+#define CAM_IMG_CR_PIPE_ERR_EID 7
+#define CAM_IMG_SUB_HK_ERR_EID  8
+#define CAM_IMG_SUB_CMD_ERR_EID 9
+#define CAM_IMG_SOCKET_ERR_EID  10
+#define CAM_IMG_FILE_ERR_EID    11
+#define CAM_IMG_IMG_INF_EID     12
+
+#endif

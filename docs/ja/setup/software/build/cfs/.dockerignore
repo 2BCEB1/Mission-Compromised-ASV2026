@@ -1,0 +1,9 @@
+# ビルドに不要なものはコンテキストから外す（転送量と誤COPY防止）
+# ※ CryptoLib/.git は build ステージにしか入らず最終像には残らないが、
+#    毎回 700KB 転送するのは無駄なので除外する。
+CryptoLib/.git
+CryptoLib/docs
+CryptoLib/test
+CryptoLib/support
+*.zip
+keys/
